@@ -1,0 +1,140 @@
+wantType:
+  metadata:
+    name: bio_liver
+    title: "肝臓 (Liver)"
+    description: |
+      門脈で届いたアミノ酸の多く（6〜7割）を取り込んで、タンパク質やブドウ糖づくりに使う。残り（分岐鎖アミノ酸など）を血液で全身へ。
+      bio-body（口から細胞まで）の一つ。処理は organ.py（liver）。
+    version: '1.0'
+    category: bio-body
+    pattern: independent
+    labels:
+      aliases: "肝臓,liver"
+      type-icon: Filter
+      type-tone-color: "#8f3333"
+      tile-readout: readout
+
+  finalResultField: summary
+
+  # 一口ごとに静かに進む。盤面で呼び戻さない。
+  timings:
+    - name: answer
+      description: 一口ぶんの処理が終わったとき
+      murmur: false
+      notify: false
+
+  parameters:
+    - name: seconds
+      description: "処理にかかる秒数"
+      type: int
+      required: false
+      default: 8
+    - name: blood
+      description: "アミノ酸を渡す血液（Thing）"
+      type: string
+      subType: blood
+      required: false
+      default: "血液"
+      example: "血液"
+
+  state:
+    - name: input
+      description: "小腸から来たもの（imports で 小腸 の output が入る）"
+      type: object
+      label: current
+      persistent: false
+      importable: true
+      initialValue: null
+    - name: output
+      description: "次へ渡すもの {batch, g, form}"
+      type: object
+      label: current
+      persistent: true
+      exposable: true
+      initialValue: null
+    - name: progress
+      description: "処理の進み具合（0〜100）"
+      type: int
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: phase
+      description: "待っている / 処理中 / 済み"
+      type: string
+      label: current
+      persistent: true
+      initialValue: "待っている"
+    - name: in_g
+      description: "入ってきた量（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: out_g
+      description: "出した量（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: readout
+      description: "タイルに出す値"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: summary
+      description: "したことを一行で"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: started_batch
+      description: "処理を始めた一口の印"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: started_at
+      description: "処理を始めた時刻（UNIX 秒）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: seconds
+      description: "処理にかかる秒数（パラメータから）"
+      type: int
+      label: current
+      persistent: false
+      initialValue: 8
+    - name: blood
+      description: "アミノ酸を渡す血液（Thing）"
+      type: string
+      subType: blood
+      label: current
+      persistent: false
+      initialValue: "血液"
+    - name: liver_used_g
+      description: "肝臓で使ったアミノ酸（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+
+  inlineAgents:
+    - name: bio_liver_work
+      type: monitor
+      runtime: python
+      interval: 5
+      script: |
+        import os, sys
+        sys.path.insert(0, os.path.expanduser("~/.mywant/custom-types/mywant-bio-body-plugin"))
+        import organ
+        organ.run("liver")
+
+  examples:
+    - name: 肝臓
+      description: bio-body の肝臓
+      want:
+        metadata:
+          name: 肝臓
+          type: bio_liver

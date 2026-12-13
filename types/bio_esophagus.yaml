@@ -1,0 +1,120 @@
+wantType:
+  metadata:
+    name: bio_esophagus
+    title: "食道 (Esophagus)"
+    description: |
+      口から来た食塊を、蠕動で胃まで送る。
+      bio-body（口から細胞まで）の一つ。処理は organ.py（esophagus）。
+    version: '1.0'
+    category: bio-body
+    pattern: independent
+    labels:
+      aliases: "食道,esophagus"
+      type-icon: MoveDown
+      type-tone-color: "#b86f35"
+      tile-readout: readout
+
+  finalResultField: summary
+
+  # 一口ごとに静かに進む。盤面で呼び戻さない。
+  timings:
+    - name: answer
+      description: 一口ぶんの処理が終わったとき
+      murmur: false
+      notify: false
+
+  parameters:
+    - name: seconds
+      description: "処理にかかる秒数"
+      type: int
+      required: false
+      default: 6
+
+  state:
+    - name: input
+      description: "口から来たもの（imports で 口 の output が入る）"
+      type: object
+      label: current
+      persistent: false
+      importable: true
+      initialValue: null
+    - name: output
+      description: "次へ渡すもの {batch, g, form}"
+      type: object
+      label: current
+      persistent: true
+      exposable: true
+      initialValue: null
+    - name: progress
+      description: "処理の進み具合（0〜100）"
+      type: int
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: phase
+      description: "待っている / 処理中 / 済み"
+      type: string
+      label: current
+      persistent: true
+      initialValue: "待っている"
+    - name: in_g
+      description: "入ってきた量（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: out_g
+      description: "出した量（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: readout
+      description: "タイルに出す値"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: summary
+      description: "したことを一行で"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: started_batch
+      description: "処理を始めた一口の印"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: started_at
+      description: "処理を始めた時刻（UNIX 秒）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: seconds
+      description: "処理にかかる秒数（パラメータから）"
+      type: int
+      label: current
+      persistent: false
+      initialValue: 6
+
+  inlineAgents:
+    - name: bio_esophagus_work
+      type: monitor
+      runtime: python
+      interval: 5
+      script: |
+        import os, sys
+        sys.path.insert(0, os.path.expanduser("~/.mywant/custom-types/mywant-bio-body-plugin"))
+        import organ
+        organ.run("esophagus")
+
+  examples:
+    - name: 食道
+      description: bio-body の食道
+      want:
+        metadata:
+          name: 食道
+          type: bio_esophagus

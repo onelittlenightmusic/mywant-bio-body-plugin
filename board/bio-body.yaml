@@ -1,0 +1,97 @@
+# bio-body の盤面: 8 つの臓器と、それぞれが前の臓器から受け取るもの。
+# mywant wants create -f board/bio-body.yaml（setup.sh が呼ぶ）
+wants:
+  - metadata:
+      name: 口
+      type: bio_mouth
+      labels:
+        bio-body: "true"
+      annotations:
+        mywant.io/canvas-x: "33"
+        mywant.io/canvas-y: "0"
+    spec:
+      params: {}
+  - metadata:
+      name: 食道
+      type: bio_esophagus
+      labels:
+        bio-body: "true"
+      annotations:
+        mywant.io/canvas-x: "33"
+        mywant.io/canvas-y: "2"
+    spec:
+      params: {}
+      imports:
+        "want:口/output": input
+  - metadata:
+      name: 胃
+      type: bio_stomach
+      labels:
+        bio-body: "true"
+      annotations:
+        mywant.io/canvas-x: "31"
+        mywant.io/canvas-y: "4"
+    spec:
+      params: {}
+      imports:
+        "want:食道/output": input
+  - metadata:
+      name: 小腸
+      type: bio_small_intestine
+      labels:
+        bio-body: "true"
+      annotations:
+        mywant.io/canvas-x: "33"
+        mywant.io/canvas-y: "7"
+    spec:
+      params: {}
+      imports:
+        "want:胃/output": input
+  - metadata:
+      name: 大腸
+      type: bio_large_intestine
+      labels:
+        bio-body: "true"
+      annotations:
+        mywant.io/canvas-x: "33"
+        mywant.io/canvas-y: "10"
+    spec:
+      params: {}
+      imports:
+        "want:小腸/residue": input
+  - metadata:
+      name: 肝臓
+      type: bio_liver
+      labels:
+        bio-body: "true"
+      annotations:
+        mywant.io/canvas-x: "36"
+        mywant.io/canvas-y: "5"
+    spec:
+      params: {}
+      imports:
+        "want:小腸/output": input
+  - metadata:
+      name: 血管
+      type: bio_blood_vessel
+      labels:
+        bio-body: "true"
+      annotations:
+        mywant.io/canvas-x: "39"
+        mywant.io/canvas-y: "5"
+    spec:
+      params: {}
+      imports:
+        "want:肝臓/output": input
+  - metadata:
+      name: 細胞
+      type: bio_cell
+      labels:
+        bio-body: "true"
+      annotations:
+        mywant.io/canvas-x: "41"
+        mywant.io/canvas-y: "8"
+    spec:
+      params: {}
+      imports:
+        "want:血管/output": input

@@ -1,0 +1,44 @@
+- id: thg-b06e87b1-5527-4b63-9dee-a89ef785a70d
+  catalog: foods
+  value: ご飯
+  createdAt: "2026-12-13T19:08:31+09:00"
+  labels:
+    constellation-color/bio-body: '#9a3b3b'
+    constellation-labels/bio-body: '{"bio-body":"true"}'
+    constellation/bio-body: "00010"
+    mywant.io/canvas-x: "30"
+    mywant.io/canvas-y: "0"
+    reading: gohan
+- id: thg-25e8b5fb-c525-4c58-b4fb-b679fea05c80
+  catalog: digestive_juices
+  value: 胃液
+  createdAt: "2026-12-13T19:08:45+09:00"
+  labels:
+    constellation-color/bio-body-胃液: '#2f8483'
+    constellation-labels/bio-body-胃液: '{"bio-body":"true"}'
+    constellation/bio-body-胃液: "00010"
+    mywant.io/canvas-x: "29"
+    mywant.io/canvas-y: "4"
+    reading: ieki
+- id: thg-19a9e23c-8765-4cc7-88df-8842068cbc91
+  catalog: bloods
+  value: 血液
+  createdAt: "2026-12-13T19:08:45+09:00"
+  labels:
+    constellation-color/bio-body: '#9a3b3b'
+    constellation-labels/bio-body: '{"bio-body":"true"}'
+    constellation/bio-body: "00070"
+    mywant.io/canvas-x: "38"
+    mywant.io/canvas-y: "4"
+    reading: ketsueki
+- id: thg-bbfb01a1-5572-4304-9e69-53fbcea4b8ea
+  catalog: digestive_juices
+  value: 膵液
+  createdAt: "2026-12-13T19:30:35+09:00"
+  labels:
+    constellation-color/bio-body-膵液: '#3d8f6e'
+    constellation-labels/bio-body-膵液: '{"bio-body":"true"}'
+    constellation/bio-body-膵液: "00010"
+    mywant.io/canvas-x: "31"
+    mywant.io/canvas-y: "7"
+    reading: suieki

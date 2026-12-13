@@ -1,0 +1,154 @@
+wantType:
+  metadata:
+    name: bio_small_intestine
+    title: "小腸 (Small Intestine)"
+    description: |
+      膵液（トリプシンなど）と小腸の壁の酵素でポリペプチドをアミノ酸・ジペプチド・トリペプチドまで分解して吸収する。
+      吸収した分の一部は小腸が自分のタンパク質づくりに使い、残りを門脈で肝臓へ。吸収しきれなかった残りは大腸へ（residue）。
+      bio-body（口から細胞まで）の一つ。処理は organ.py（small_intestine）。
+    version: '1.0'
+    category: bio-body
+    pattern: independent
+    labels:
+      aliases: "小腸,small intestine"
+      type-icon: Waves
+      type-tone-color: "#6c8a26"
+      tile-readout: readout
+
+  finalResultField: summary
+
+  # 一口ごとに静かに進む。盤面で呼び戻さない。
+  timings:
+    - name: answer
+      description: 一口ぶんの処理が終わったとき
+      murmur: false
+      notify: false
+
+  parameters:
+    - name: seconds
+      description: "処理にかかる秒数"
+      type: int
+      required: false
+      default: 12
+    - name: juice
+      description: "混ぜる消化液（Thing）"
+      type: string
+      subType: digestive_juice
+      required: false
+      default: "膵液"
+      example: "膵液"
+
+  state:
+    - name: input
+      description: "胃から来たもの（imports で 胃 の output が入る）"
+      type: object
+      label: current
+      persistent: false
+      importable: true
+      initialValue: null
+    - name: output
+      description: "次へ渡すもの {batch, g, form}"
+      type: object
+      label: current
+      persistent: true
+      exposable: true
+      initialValue: null
+    - name: progress
+      description: "処理の進み具合（0〜100）"
+      type: int
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: phase
+      description: "待っている / 処理中 / 済み"
+      type: string
+      label: current
+      persistent: true
+      initialValue: "待っている"
+    - name: in_g
+      description: "入ってきた量（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: out_g
+      description: "出した量（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: readout
+      description: "タイルに出す値"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: summary
+      description: "したことを一行で"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: started_batch
+      description: "処理を始めた一口の印"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: started_at
+      description: "処理を始めた時刻（UNIX 秒）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: seconds
+      description: "処理にかかる秒数（パラメータから）"
+      type: int
+      label: current
+      persistent: false
+      initialValue: 12
+    - name: juice
+      description: "混ぜる消化液（Thing）"
+      type: string
+      subType: digestive_juice
+      label: current
+      persistent: false
+      initialValue: "膵液"
+    - name: residue
+      description: "吸収しきれなかった残り（大腸へ）"
+      type: object
+      label: current
+      persistent: true
+      exposable: true
+      initialValue: null
+    - name: absorbed_g
+      description: "吸収したアミノ酸（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: gut_used_g
+      description: "小腸が自分で使ったアミノ酸（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+
+  inlineAgents:
+    - name: bio_small_intestine_work
+      type: monitor
+      runtime: python
+      interval: 5
+      script: |
+        import os, sys
+        sys.path.insert(0, os.path.expanduser("~/.mywant/custom-types/mywant-bio-body-plugin"))
+        import organ
+        organ.run("small_intestine")
+
+  examples:
+    - name: 小腸
+      description: bio-body の小腸
+      want:
+        metadata:
+          name: 小腸
+          type: bio_small_intestine

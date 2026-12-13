@@ -1,0 +1,734 @@
+- state:
+    achieved: false
+    achieving_percentage: 0
+    action_by_agent: bio_mouth_work
+    amount_g: 150
+    completed: false
+    final_result: ご飯を噛み砕いて食塊に（タンパク質 3.8g、口ではまだ分解されない）
+    food: ご飯
+    in_g: 3.8
+    last_murmur: ""
+    last_murmur_at: ""
+    last_murmur_notify: false
+    last_murmur_timings: []
+    meal_batch: "104450"
+    mood: joy
+    out_g: 3.8
+    output:
+        batch: "104450"
+        form: 食塊
+        g: 3.8
+    phase: 済み
+    progress: 100
+    protein_g: 3.8
+    readout: 3.8g
+    say: ""
+    seconds: 8
+    started_at: 1.7971586906871045e+09
+    started_batch: "104450"
+    summary: ご飯を噛み砕いて食塊に（タンパク質 3.8g、口ではまだ分解されない）
+  state_timestamps:
+    achieved: 2026-12-13T19:57:08.541202+09:00
+    achieving_percentage: 2026-12-13T19:57:08.541202+09:00
+    action_by_agent: 2026-12-13T19:57:08.541197+09:00
+    amount_g: 2026-12-13T19:57:08.541201+09:00
+    completed: 2026-12-13T19:57:08.541197+09:00
+    final_result: 2026-12-13T19:57:08.541195+09:00
+    food: 2026-12-13T19:57:08.5412+09:00
+    in_g: 2026-12-13T19:57:08.541203+09:00
+    last_murmur: 2026-12-13T19:57:08.541198+09:00
+    last_murmur_at: 2026-12-13T19:57:08.541197+09:00
+    last_murmur_notify: 2026-12-13T19:57:08.541203+09:00
+    last_murmur_timings: 2026-12-13T19:57:08.5412+09:00
+    meal_batch: 2026-12-13T19:57:08.5412+09:00
+    mood: 2026-12-13T19:57:08.541199+09:00
+    out_g: 2026-12-13T19:57:08.541204+09:00
+    output: 2026-12-13T19:57:08.541202+09:00
+    phase: 2026-12-13T19:57:08.541198+09:00
+    progress: 2026-12-13T19:57:08.541197+09:00
+    protein_g: 2026-12-13T19:57:08.541198+09:00
+    readout: 2026-12-13T19:57:08.5412+09:00
+    say: 2026-12-13T19:57:08.541202+09:00
+    seconds: 2026-12-13T19:57:08.541203+09:00
+    started_at: 2026-12-13T19:57:08.541201+09:00
+    started_batch: 2026-12-13T19:57:08.541198+09:00
+    summary: 2026-12-13T19:57:08.541203+09:00
+  metadata:
+    id: want-e8bb1a4a-5c79-4af3-a472-248ead50d757
+    name: 口
+    type: bio_mouth
+    labels:
+        bio-body: "true"
+        constellation-color/bio-body: '#9a3b3b'
+        constellation-labels/bio-body: '{"bio-body":"true"}'
+        constellation/bio-body: "00020"
+    annotations:
+        mywant.io/canvas-length: "0"
+        mywant.io/canvas-rotation: "0"
+        mywant.io/canvas-x: "33"
+        mywant.io/canvas-y: "0"
+        mywant.io/created-at: "2026-12-13T19:08:50+09:00"
+    orderKey: aFbtXL
+    correlation:
+        - wantID: want-e60c9c35-4122-4f74-91b7-a572e78e976e
+          labels:
+            - stateAccess/consumer:expose/want:口/output
+          rate: 2
+    series: 7b5cfb30-1d7f-450d-b401-1a32feee8ad5
+    version: 1
+  spec:
+    params:
+        amount_g: 150
+        food: ご飯
+        protein_g: 3.8
+        seconds: 8
+    exposes:
+        - currentState: output
+          as: want:口/output
+    requires:
+        - bio_mouth__bio_mouth_work
+    finalResultField: summary
+  status: reaching
+- state:
+    achieved: false
+    achieving_percentage: 0
+    action_by_agent: bio_esophagus_work
+    completed: false
+    final_result: 食塊を胃へ送った（タンパク質 3.8g）
+    in_g: 3.8
+    last_murmur: ""
+    last_murmur_at: ""
+    last_murmur_notify: false
+    last_murmur_timings: []
+    mood: eager
+    out_g: 3.8
+    output:
+        batch: "104450"
+        form: 食塊
+        g: 3.8
+    phase: 済み
+    progress: 100
+    readout: 3.8g
+    say: ""
+    seconds: 6
+    started_at: 1.797158705669717e+09
+    started_batch: "104450"
+    summary: 食塊を胃へ送った（タンパク質 3.8g）
+  state_timestamps:
+    achieved: 2026-12-13T19:57:08.542727+09:00
+    achieving_percentage: 2026-12-13T19:57:08.542726+09:00
+    action_by_agent: 2026-12-13T19:57:08.542725+09:00
+    completed: 2026-12-13T19:57:08.542727+09:00
+    final_result: 2026-12-13T19:57:08.542728+09:00
+    in_g: 2026-12-13T19:57:08.542724+09:00
+    input: 2026-12-13T19:57:08.542724+09:00
+    last_murmur: 2026-12-13T19:57:08.542728+09:00
+    last_murmur_at: 2026-12-13T19:57:08.542727+09:00
+    last_murmur_notify: 2026-12-13T19:57:08.542726+09:00
+    last_murmur_timings: 2026-12-13T19:57:08.542724+09:00
+    mood: 2026-12-13T19:57:08.542729+09:00
+    out_g: 2026-12-13T19:57:08.542725+09:00
+    output: 2026-12-13T19:57:08.542722+09:00
+    phase: 2026-12-13T19:57:08.542728+09:00
+    progress: 2026-12-13T19:57:08.542727+09:00
+    readout: 2026-12-13T19:57:08.542729+09:00
+    say: 2026-12-13T19:57:08.542725+09:00
+    seconds: 2026-12-13T19:57:08.542729+09:00
+    started_at: 2026-12-13T19:57:08.542729+09:00
+    started_batch: 2026-12-13T19:57:08.542724+09:00
+    summary: 2026-12-13T19:57:08.542725+09:00
+  metadata:
+    id: want-e60c9c35-4122-4f74-91b7-a572e78e976e
+    name: 食道
+    type: bio_esophagus
+    labels:
+        bio-body: "true"
+        constellation-color/bio-body: '#9a3b3b'
+        constellation-labels/bio-body: '{"bio-body":"true"}'
+        constellation/bio-body: "00030"
+    annotations:
+        mywant.io/canvas-length: "0"
+        mywant.io/canvas-rotation: "0"
+        mywant.io/canvas-x: "33"
+        mywant.io/canvas-y: "2"
+        mywant.io/created-at: "2026-12-13T19:08:50+09:00"
+    orderKey: aFbtXM
+    correlation:
+        - wantID: want-7fdf78d6-a53f-4848-86e9-d1f4add7b9b7
+          labels:
+            - stateAccess/consumer:expose/want:食道/output
+          rate: 2
+        - wantID: want-e8bb1a4a-5c79-4af3-a472-248ead50d757
+          labels:
+            - stateAccess/provider:expose/want:口/output
+          rate: 2
+    series: d773cb32-cfb0-444e-8451-e5d434366ceb
+    version: 1
+  spec:
+    params:
+        seconds: 6
+    exposes:
+        - currentState: output
+          as: want:食道/output
+    imports:
+        want:口/output: input
+    requires:
+        - bio_esophagus__bio_esophagus_work
+    finalResultField: summary
+  status: reaching
+- state:
+    achieved: false
+    achieving_percentage: 0
+    action_by_agent: bio_stomach_work
+    completed: false
+    final_result: 胃液のペプシンでタンパク質 3.8g を切り始めた（結合の約10%、まだ大きなポリペプチド）
+    in_g: 3.8
+    juice: 胃液
+    last_murmur: ""
+    last_murmur_at: ""
+    last_murmur_notify: false
+    last_murmur_timings: []
+    mood: joy
+    out_g: 3.8
+    output:
+        batch: "104450"
+        form: ポリペプチド
+        g: 3.8
+    ph: 2
+    phase: 済み
+    progress: 100
+    readout: 3.8g
+    say: ""
+    seconds: 12
+    started_at: 1.7971587206711776e+09
+    started_batch: "104450"
+    summary: 胃液のペプシンでタンパク質 3.8g を切り始めた（結合の約10%、まだ大きなポリペプチド）
+  state_timestamps:
+    achieved: 2026-12-13T19:57:08.551078+09:00
+    achieving_percentage: 2026-12-13T19:57:08.551072+09:00
+    action_by_agent: 2026-12-13T19:57:08.551073+09:00
+    completed: 2026-12-13T19:57:08.551075+09:00
+    final_result: 2026-12-13T19:57:08.551073+09:00
+    in_g: 2026-12-13T19:57:08.551077+09:00
+    input: 2026-12-13T19:57:08.551074+09:00
+    juice: 2026-12-13T19:57:08.55108+09:00
+    last_murmur: 2026-12-13T19:57:08.551074+09:00
+    last_murmur_at: 2026-12-13T19:57:08.551078+09:00
+    last_murmur_notify: 2026-12-13T19:57:08.551075+09:00
+    last_murmur_timings: 2026-12-13T19:57:08.551079+09:00
+    mood: 2026-12-13T19:57:08.551079+09:00
+    out_g: 2026-12-13T19:57:08.551074+09:00
+    output: 2026-12-13T19:57:08.551076+09:00
+    ph: 2026-12-13T19:57:08.551076+09:00
+    phase: 2026-12-13T19:57:08.551078+09:00
+    progress: 2026-12-13T19:57:08.551077+09:00
+    readout: 2026-12-13T19:57:08.551075+09:00
+    say: 2026-12-13T19:57:08.551076+09:00
+    seconds: 2026-12-13T19:57:08.55108+09:00
+    started_at: 2026-12-13T19:57:08.551079+09:00
+    started_batch: 2026-12-13T19:57:08.551076+09:00
+    summary: 2026-12-13T19:57:08.551078+09:00
+  metadata:
+    id: want-7fdf78d6-a53f-4848-86e9-d1f4add7b9b7
+    name: 胃
+    type: bio_stomach
+    labels:
+        bio-body: "true"
+        constellation-color/bio-body: '#9a3b3b'
+        constellation-color/bio-body-胃液: '#2f8483'
+        constellation-labels/bio-body: '{"bio-body":"true"}'
+        constellation-labels/bio-body-胃液: '{"bio-body":"true"}'
+        constellation/bio-body: "00040"
+        constellation/bio-body-胃液: "00020"
+    annotations:
+        mywant.io/canvas-length: "0"
+        mywant.io/canvas-rotation: "0"
+        mywant.io/canvas-x: "31"
+        mywant.io/canvas-y: "4"
+        mywant.io/created-at: "2026-12-13T19:08:50+09:00"
+    orderKey: aFbtXN
+    correlation:
+        - wantID: want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a
+          labels:
+            - stateAccess/consumer:expose/want:胃/output
+          rate: 2
+        - wantID: want-e60c9c35-4122-4f74-91b7-a572e78e976e
+          labels:
+            - stateAccess/provider:expose/want:食道/output
+          rate: 2
+    series: d27ac533-df74-4bd9-a684-c3d98f2af4aa
+    version: 1
+  spec:
+    params:
+        juice: 胃液
+        ph: 2
+        seconds: 12
+    exposes:
+        - currentState: output
+          as: want:胃/output
+    imports:
+        want:食道/output: input
+    requires:
+        - bio_stomach__bio_stomach_work
+    finalResultField: summary
+  status: reaching
+- state:
+    absorbed_g: 3.57
+    achieved: false
+    achieving_percentage: 0
+    action_by_agent: bio_small_intestine_work
+    completed: false
+    final_result: 膵液と小腸の酵素でアミノ酸にし 3.57g を吸収。小腸が 1.43g を使い、門脈で肝臓へ 2.14g
+    gut_used_g: 1.43
+    in_g: 3.8
+    juice: 膵液
+    last_murmur: ""
+    last_murmur_at: ""
+    last_murmur_notify: false
+    last_murmur_timings: []
+    mood: joy
+    out_g: 2.14
+    output:
+        batch: "104450"
+        form: アミノ酸
+        g: 2.14
+    phase: 済み
+    progress: 100
+    readout: 2.14g
+    residue:
+        batch: "104450"
+        form: 残り
+        g: 0.23
+    say: ""
+    seconds: 12
+    started_at: 1.7971587406681876e+09
+    started_batch: "104450"
+    summary: 膵液と小腸の酵素でアミノ酸にし 3.57g を吸収。小腸が 1.43g を使い、門脈で肝臓へ 2.14g
+  state_timestamps:
+    absorbed_g: 2026-12-13T19:57:08.541412+09:00
+    achieved: 2026-12-13T19:57:08.541409+09:00
+    achieving_percentage: 2026-12-13T19:57:08.541408+09:00
+    action_by_agent: 2026-12-13T19:57:08.541413+09:00
+    completed: 2026-12-13T19:57:08.541412+09:00
+    final_result: 2026-12-13T19:57:08.541408+09:00
+    gut_used_g: 2026-12-13T19:57:08.541413+09:00
+    in_g: 2026-12-13T19:57:08.541409+09:00
+    input: 2026-12-13T19:57:08.54141+09:00
+    juice: 2026-12-13T19:57:08.541413+09:00
+    last_murmur: 2026-12-13T19:57:08.541407+09:00
+    last_murmur_at: 2026-12-13T19:57:08.541405+09:00
+    last_murmur_notify: 2026-12-13T19:57:08.541407+09:00
+    last_murmur_timings: 2026-12-13T19:57:08.541409+09:00
+    mood: 2026-12-13T19:57:08.54141+09:00
+    out_g: 2026-12-13T19:57:08.541413+09:00
+    output: 2026-12-13T19:57:08.541408+09:00
+    phase: 2026-12-13T19:57:08.541407+09:00
+    progress: 2026-12-13T19:57:08.541411+09:00
+    readout: 2026-12-13T19:57:08.54141+09:00
+    residue: 2026-12-13T19:57:08.541414+09:00
+    say: 2026-12-13T19:57:08.541412+09:00
+    seconds: 2026-12-13T19:57:08.541408+09:00
+    started_at: 2026-12-13T19:57:08.54141+09:00
+    started_batch: 2026-12-13T19:57:08.541411+09:00
+    summary: 2026-12-13T19:57:08.541414+09:00
+  metadata:
+    id: want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a
+    name: 小腸
+    type: bio_small_intestine
+    labels:
+        bio-body: "true"
+        constellation-color/bio-body: '#9a3b3b'
+        constellation-color/bio-body-大腸: '#6f7d47'
+        constellation-color/bio-body-膵液: '#3d8f6e'
+        constellation-labels/bio-body: '{"bio-body":"true"}'
+        constellation-labels/bio-body-大腸: '{"bio-body":"true"}'
+        constellation-labels/bio-body-膵液: '{"bio-body":"true"}'
+        constellation/bio-body: "00050"
+        constellation/bio-body-大腸: "00010"
+        constellation/bio-body-膵液: "00020"
+    annotations:
+        mywant.io/canvas-length: "0"
+        mywant.io/canvas-rotation: "0"
+        mywant.io/canvas-x: "33"
+        mywant.io/canvas-y: "7"
+        mywant.io/created-at: "2026-12-13T19:08:50+09:00"
+    orderKey: aFbtXO
+    correlation:
+        - wantID: want-585113a0-d345-47e8-90da-beeca28aec7d
+          labels:
+            - stateAccess/consumer:expose/want:小腸/residue
+          rate: 2
+        - wantID: want-1629b626-1d24-47a7-b044-59f5c53c8235
+          labels:
+            - stateAccess/consumer:expose/want:小腸/output
+          rate: 2
+        - wantID: want-7fdf78d6-a53f-4848-86e9-d1f4add7b9b7
+          labels:
+            - stateAccess/provider:expose/want:胃/output
+          rate: 2
+    series: 84086647-adff-4add-9a91-4ea3fc8d3d8a
+    version: 1
+  spec:
+    params:
+        juice: 膵液
+        seconds: 12
+    exposes:
+        - currentState: residue
+          as: want:小腸/residue
+        - currentState: output
+          as: want:小腸/output
+    imports:
+        want:胃/output: input
+    requires:
+        - bio_small_intestine__bio_small_intestine_work
+    finalResultField: summary
+  status: reaching
+- state:
+    achieved: false
+    achieving_percentage: 0
+    action_by_agent: bio_large_intestine_work
+    completed: false
+    final_result: 残り 0.23g を腸内細菌が発酵。水分を回収した
+    in_g: 0.23
+    last_murmur: ""
+    last_murmur_at: ""
+    last_murmur_notify: false
+    last_murmur_timings: []
+    mood: joy
+    out_g: 0.23
+    output:
+        batch: "104450"
+        form: 便
+        g: 0.23
+    phase: 済み
+    progress: 100
+    readout: 0.23g
+    say: ""
+    seconds: 10
+    started_at: 1.7971587606594906e+09
+    started_batch: "104450"
+    summary: 残り 0.23g を腸内細菌が発酵。水分を回収した
+  state_timestamps:
+    achieved: 2026-12-13T19:57:08.546018+09:00
+    achieving_percentage: 2026-12-13T19:57:08.546016+09:00
+    action_by_agent: 2026-12-13T19:57:08.546018+09:00
+    completed: 2026-12-13T19:57:08.546017+09:00
+    final_result: 2026-12-13T19:57:08.546022+09:00
+    in_g: 2026-12-13T19:57:08.546017+09:00
+    input: 2026-12-13T19:57:08.546018+09:00
+    last_murmur: 2026-12-13T19:57:08.546021+09:00
+    last_murmur_at: 2026-12-13T19:57:08.546021+09:00
+    last_murmur_notify: 2026-12-13T19:57:08.546017+09:00
+    last_murmur_timings: 2026-12-13T19:57:08.546015+09:00
+    mood: 2026-12-13T19:57:08.546016+09:00
+    out_g: 2026-12-13T19:57:08.546015+09:00
+    output: 2026-12-13T19:57:08.546021+09:00
+    phase: 2026-12-13T19:57:08.546019+09:00
+    progress: 2026-12-13T19:57:08.546018+09:00
+    readout: 2026-12-13T19:57:08.546022+09:00
+    say: 2026-12-13T19:57:08.546016+09:00
+    seconds: 2026-12-13T19:57:08.54602+09:00
+    started_at: 2026-12-13T19:57:08.546014+09:00
+    started_batch: 2026-12-13T19:57:08.54602+09:00
+    summary: 2026-12-13T19:57:08.546019+09:00
+  metadata:
+    id: want-585113a0-d345-47e8-90da-beeca28aec7d
+    name: 大腸
+    type: bio_large_intestine
+    labels:
+        bio-body: "true"
+        constellation-color/bio-body-大腸: '#6f7d47'
+        constellation-labels/bio-body-大腸: '{"bio-body":"true"}'
+        constellation/bio-body-大腸: "00020"
+    annotations:
+        mywant.io/canvas-length: "0"
+        mywant.io/canvas-rotation: "0"
+        mywant.io/canvas-x: "33"
+        mywant.io/canvas-y: "10"
+        mywant.io/created-at: "2026-12-13T19:08:50+09:00"
+    orderKey: aFbtXP
+    correlation:
+        - wantID: want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a
+          labels:
+            - stateAccess/provider:expose/want:小腸/residue
+          rate: 2
+    series: 68f06995-b1e0-43d0-ab5e-181f8ab6e6cb
+    version: 1
+  spec:
+    params:
+        seconds: 10
+    imports:
+        want:小腸/residue: input
+    requires:
+        - bio_large_intestine__bio_large_intestine_work
+    finalResultField: summary
+  status: reaching
+- state:
+    achieved: false
+    achieving_percentage: 0
+    action_by_agent: bio_liver_work
+    blood: 血液
+    completed: false
+    final_result: アミノ酸 2.14g のうち 1.39g を肝臓で使い（タンパク質・ブドウ糖づくり）、0.75g を血液へ
+    in_g: 2.14
+    last_murmur: ""
+    last_murmur_at: ""
+    last_murmur_notify: false
+    last_murmur_timings: []
+    liver_used_g: 1.39
+    mood: joy
+    out_g: 0.75
+    output:
+        batch: "104450"
+        carrier: 血液
+        form: アミノ酸
+        g: 0.75
+    phase: 済み
+    progress: 100
+    readout: 0.75g
+    say: ""
+    seconds: 8
+    started_at: 1.797158760668553e+09
+    started_batch: "104450"
+    summary: アミノ酸 2.14g のうち 1.39g を肝臓で使い（タンパク質・ブドウ糖づくり）、0.75g を血液へ
+  state_timestamps:
+    achieved: 2026-12-13T19:57:08.53561+09:00
+    achieving_percentage: 2026-12-13T19:57:08.53561+09:00
+    action_by_agent: 2026-12-13T19:57:08.535609+09:00
+    blood: 2026-12-13T19:57:08.535614+09:00
+    completed: 2026-12-13T19:57:08.535614+09:00
+    final_result: 2026-12-13T19:57:08.535612+09:00
+    in_g: 2026-12-13T19:57:08.535611+09:00
+    input: 2026-12-13T19:57:08.535614+09:00
+    last_murmur: 2026-12-13T19:57:08.535608+09:00
+    last_murmur_at: 2026-12-13T19:57:08.535613+09:00
+    last_murmur_notify: 2026-12-13T19:57:08.535609+09:00
+    last_murmur_timings: 2026-12-13T19:57:08.535609+09:00
+    liver_used_g: 2026-12-13T19:57:08.535614+09:00
+    mood: 2026-12-13T19:57:08.535611+09:00
+    out_g: 2026-12-13T19:57:08.535607+09:00
+    output: 2026-12-13T19:57:08.535612+09:00
+    phase: 2026-12-13T19:57:08.535613+09:00
+    progress: 2026-12-13T19:57:08.535608+09:00
+    readout: 2026-12-13T19:57:08.535611+09:00
+    say: 2026-12-13T19:57:08.535612+09:00
+    seconds: 2026-12-13T19:57:08.535609+09:00
+    started_at: 2026-12-13T19:57:08.53561+09:00
+    started_batch: 2026-12-13T19:57:08.535606+09:00
+    summary: 2026-12-13T19:57:08.535608+09:00
+  metadata:
+    id: want-1629b626-1d24-47a7-b044-59f5c53c8235
+    name: 肝臓
+    type: bio_liver
+    labels:
+        bio-body: "true"
+        constellation-color/bio-body: '#9a3b3b'
+        constellation-labels/bio-body: '{"bio-body":"true"}'
+        constellation/bio-body: "00060"
+    annotations:
+        mywant.io/canvas-length: "0"
+        mywant.io/canvas-rotation: "0"
+        mywant.io/canvas-x: "36"
+        mywant.io/canvas-y: "5"
+        mywant.io/created-at: "2026-12-13T19:08:50+09:00"
+    orderKey: aFbtXQ
+    correlation:
+        - wantID: want-6edb019f-57b8-402e-a44c-313184edd9ac
+          labels:
+            - stateAccess/consumer:expose/want:肝臓/output
+          rate: 2
+        - wantID: want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a
+          labels:
+            - stateAccess/provider:expose/want:小腸/output
+          rate: 2
+    series: de67fcd6-3b1d-45d6-ade9-9eb2af8989c6
+    version: 1
+  spec:
+    params:
+        blood: 血液
+        seconds: 8
+    exposes:
+        - currentState: output
+          as: want:肝臓/output
+    imports:
+        want:小腸/output: input
+    requires:
+        - bio_liver__bio_liver_work
+    finalResultField: summary
+  status: reaching
+- state:
+    achieved: false
+    achieving_percentage: 0
+    action_by_agent: bio_blood_vessel_work
+    blood: 血液
+    completed: false
+    final_result: 血液がアミノ酸 0.75g を全身の細胞へ運んだ
+    in_g: 0.75
+    last_murmur: ""
+    last_murmur_at: ""
+    last_murmur_notify: false
+    last_murmur_timings: []
+    mood: joy
+    out_g: 0.75
+    output:
+        batch: "104450"
+        carrier: 血液
+        form: アミノ酸
+        g: 0.75
+    phase: 済み
+    progress: 100
+    readout: 0.75g
+    say: ""
+    seconds: 6
+    started_at: 1.7971587756505892e+09
+    started_batch: "104450"
+    summary: 血液がアミノ酸 0.75g を全身の細胞へ運んだ
+  state_timestamps:
+    achieved: 2026-12-13T19:57:08.541903+09:00
+    achieving_percentage: 2026-12-13T19:57:08.5419+09:00
+    action_by_agent: 2026-12-13T19:57:08.541901+09:00
+    blood: 2026-12-13T19:57:08.541906+09:00
+    completed: 2026-12-13T19:57:08.541905+09:00
+    final_result: 2026-12-13T19:57:08.541901+09:00
+    in_g: 2026-12-13T19:57:08.541903+09:00
+    input: 2026-12-13T19:57:08.541902+09:00
+    last_murmur: 2026-12-13T19:57:08.5419+09:00
+    last_murmur_at: 2026-12-13T19:57:08.541905+09:00
+    last_murmur_notify: 2026-12-13T19:57:08.541906+09:00
+    last_murmur_timings: 2026-12-13T19:57:08.541906+09:00
+    mood: 2026-12-13T19:57:08.541905+09:00
+    out_g: 2026-12-13T19:57:08.541899+09:00
+    output: 2026-12-13T19:57:08.541901+09:00
+    phase: 2026-12-13T19:57:08.541904+09:00
+    progress: 2026-12-13T19:57:08.541901+09:00
+    readout: 2026-12-13T19:57:08.541899+09:00
+    say: 2026-12-13T19:57:08.541906+09:00
+    seconds: 2026-12-13T19:57:08.541898+09:00
+    started_at: 2026-12-13T19:57:08.541903+09:00
+    started_batch: 2026-12-13T19:57:08.541903+09:00
+    summary: 2026-12-13T19:57:08.541902+09:00
+  metadata:
+    id: want-6edb019f-57b8-402e-a44c-313184edd9ac
+    name: 血管
+    type: bio_blood_vessel
+    labels:
+        bio-body: "true"
+        constellation-color/bio-body: '#9a3b3b'
+        constellation-labels/bio-body: '{"bio-body":"true"}'
+        constellation/bio-body: "00080"
+    annotations:
+        mywant.io/canvas-length: "0"
+        mywant.io/canvas-rotation: "0"
+        mywant.io/canvas-x: "39"
+        mywant.io/canvas-y: "5"
+        mywant.io/created-at: "2026-12-13T19:08:50+09:00"
+    orderKey: aFbtXR
+    correlation:
+        - wantID: want-1629b626-1d24-47a7-b044-59f5c53c8235
+          labels:
+            - stateAccess/provider:expose/want:肝臓/output
+          rate: 2
+        - wantID: want-7a232324-0480-460b-94ae-9ce28f3ddde6
+          labels:
+            - stateAccess/consumer:expose/want:血管/output
+          rate: 2
+    series: 34974165-3b23-4877-9101-6a4b45d7df35
+    version: 1
+  spec:
+    params:
+        blood: 血液
+        seconds: 6
+    exposes:
+        - currentState: output
+          as: want:血管/output
+    imports:
+        want:肝臓/output: input
+    requires:
+        - bio_blood_vessel__bio_blood_vessel_work
+    finalResultField: summary
+  status: reaching
+- state:
+    achieved: false
+    achieving_percentage: 0
+    action_by_agent: bio_cell_work
+    completed: false
+    energy_kcal: 0.6
+    final_result: アミノ酸 0.75g のうち 0.6g でタンパク質を作り、余った 0.15g を燃やした（0.6 kcal）
+    in_g: 0.75
+    last_murmur: ""
+    last_murmur_at: ""
+    last_murmur_notify: false
+    last_murmur_timings: []
+    mood: joy
+    out_g: 0.6
+    output:
+        batch: "104450"
+        form: タンパク質
+        g: 0.6
+        kcal: 0.6
+    phase: 済み
+    progress: 100
+    protein_built_g: 0.6
+    readout: 0.6g
+    say: ""
+    seconds: 10
+    started_at: 1.797158790664156e+09
+    started_batch: "104450"
+    summary: アミノ酸 0.75g のうち 0.6g でタンパク質を作り、余った 0.15g を燃やした（0.6 kcal）
+  state_timestamps:
+    achieved: 2026-12-13T19:57:08.537944+09:00
+    achieving_percentage: 2026-12-13T19:57:08.537947+09:00
+    action_by_agent: 2026-12-13T19:57:08.537944+09:00
+    completed: 2026-12-13T19:57:08.537941+09:00
+    energy_kcal: 2026-12-13T19:57:08.537946+09:00
+    final_result: 2026-12-13T19:57:08.53794+09:00
+    in_g: 2026-12-13T19:57:08.537946+09:00
+    input: 2026-12-13T19:57:08.537948+09:00
+    last_murmur: 2026-12-13T19:57:08.537942+09:00
+    last_murmur_at: 2026-12-13T19:57:08.537947+09:00
+    last_murmur_notify: 2026-12-13T19:57:08.537942+09:00
+    last_murmur_timings: 2026-12-13T19:57:08.537948+09:00
+    mood: 2026-12-13T19:57:08.537946+09:00
+    out_g: 2026-12-13T19:57:08.537947+09:00
+    output: 2026-12-13T19:57:08.537941+09:00
+    phase: 2026-12-13T19:57:08.537942+09:00
+    progress: 2026-12-13T19:57:08.537944+09:00
+    protein_built_g: 2026-12-13T19:57:08.537941+09:00
+    readout: 2026-12-13T19:57:08.537948+09:00
+    say: 2026-12-13T19:57:08.537945+09:00
+    seconds: 2026-12-13T19:57:08.537941+09:00
+    started_at: 2026-12-13T19:57:08.537945+09:00
+    started_batch: 2026-12-13T19:57:08.537945+09:00
+    summary: 2026-12-13T19:57:08.537943+09:00
+  metadata:
+    id: want-7a232324-0480-460b-94ae-9ce28f3ddde6
+    name: 細胞
+    type: bio_cell
+    labels:
+        bio-body: "true"
+        constellation-color/bio-body: '#9a3b3b'
+        constellation-labels/bio-body: '{"bio-body":"true"}'
+        constellation/bio-body: "00090"
+    annotations:
+        mywant.io/canvas-length: "0"
+        mywant.io/canvas-rotation: "0"
+        mywant.io/canvas-x: "41"
+        mywant.io/canvas-y: "8"
+        mywant.io/created-at: "2026-12-13T19:08:50+09:00"
+    orderKey: aFbtXS
+    correlation:
+        - wantID: want-6edb019f-57b8-402e-a44c-313184edd9ac
+          labels:
+            - stateAccess/provider:expose/want:血管/output
+          rate: 2
+    series: 415b2e45-c8ab-45b7-9fa2-9290a0ab5cd9
+    version: 1
+  spec:
+    params:
+        seconds: 10
+    imports:
+        want:血管/output: input
+    requires:
+        - bio_cell__bio_cell_work
+    finalResultField: summary
+  status: reaching

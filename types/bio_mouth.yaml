@@ -1,0 +1,161 @@
+wantType:
+  metadata:
+    name: bio_mouth
+    title: "口 (Mouth)"
+    description: |
+      口から入ったご飯を噛んで細かくし、食塊にする。タンパク質はまだ分解されない（化学的な分解は胃から）。bio-body の入り口。
+      restart（もう一度実行）で、もう一口食べる。
+      bio-body（口から細胞まで）の一つ。処理は organ.py（mouth）。
+    version: '1.0'
+    category: bio-body
+    pattern: independent
+    labels:
+      aliases: "口,mouth"
+      type-icon: Smile
+      type-tone-color: "#c4553f"
+      tile-readout: readout
+
+  finalResultField: summary
+
+  # 一口ごとに静かに進む。盤面で呼び戻さない。
+  timings:
+    - name: answer
+      description: 一口ぶんの処理が終わったとき
+      murmur: false
+      notify: false
+
+  parameters:
+    - name: seconds
+      description: "処理にかかる秒数"
+      type: int
+      required: false
+      default: 8
+    - name: food
+      description: "口に入るもの（Thing）"
+      type: string
+      subType: food
+      required: false
+      default: "ご飯"
+      example: "ご飯"
+    - name: amount_g
+      description: "食べる量（g）"
+      type: float64
+      required: false
+      default: 150
+      example: 150
+    - name: protein_g
+      description: "そのうちのタンパク質（g）"
+      type: float64
+      required: false
+      default: 3.8
+      example: 3.8
+
+  state:
+    - name: output
+      description: "次へ渡すもの {batch, g, form}"
+      type: object
+      label: current
+      persistent: true
+      exposable: true
+      initialValue: null
+    - name: progress
+      description: "処理の進み具合（0〜100）"
+      type: int
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: phase
+      description: "待っている / 処理中 / 済み"
+      type: string
+      label: current
+      persistent: true
+      initialValue: "待っている"
+    - name: in_g
+      description: "入ってきた量（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: out_g
+      description: "出した量（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: readout
+      description: "タイルに出す値"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: summary
+      description: "したことを一行で"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: started_batch
+      description: "処理を始めた一口の印"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: started_at
+      description: "処理を始めた時刻（UNIX 秒）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: seconds
+      description: "処理にかかる秒数（パラメータから）"
+      type: int
+      label: current
+      persistent: false
+      initialValue: 8
+    - name: food
+      description: "口に入るもの（Thing）"
+      type: string
+      subType: food
+      label: current
+      persistent: false
+      initialValue: "ご飯"
+    - name: amount_g
+      description: "食べる量（g）"
+      type: float64
+      label: current
+      persistent: false
+      initialValue: 150
+    - name: protein_g
+      description: "そのうちのタンパク質（g）"
+      type: float64
+      label: current
+      persistent: false
+      initialValue: 3.8
+    - name: meal_batch
+      description: "いま食べている一口の印（restart で新しくなる）"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+
+  onInitialize:
+    current:
+      meal_batch: ""
+  inlineAgents:
+    - name: bio_mouth_work
+      type: monitor
+      runtime: python
+      interval: 5
+      script: |
+        import os, sys
+        sys.path.insert(0, os.path.expanduser("~/.mywant/custom-types/mywant-bio-body-plugin"))
+        import organ
+        organ.run("mouth")
+
+  examples:
+    - name: 口
+      description: bio-body の口
+      want:
+        metadata:
+          name: 口
+          type: bio_mouth

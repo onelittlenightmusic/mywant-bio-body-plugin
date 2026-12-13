@@ -1,0 +1,134 @@
+wantType:
+  metadata:
+    name: bio_blood_vessel
+    title: "血管 (Blood Vessel)"
+    description: |
+      アミノ酸を乗せた血液を、全身の細胞へ運ぶ。
+      bio-body（口から細胞まで）の一つ。処理は organ.py（blood_vessel）。
+    version: '1.0'
+    category: bio-body
+    pattern: independent
+    labels:
+      aliases: "血管,blood vessel"
+      type-icon: HeartPulse
+      type-tone-color: "#b33030"
+      tile-readout: readout
+
+  finalResultField: summary
+
+  # 一口ごとに静かに進む。盤面で呼び戻さない。
+  timings:
+    - name: answer
+      description: 一口ぶんの処理が終わったとき
+      murmur: false
+      notify: false
+
+  parameters:
+    - name: seconds
+      description: "処理にかかる秒数"
+      type: int
+      required: false
+      default: 6
+    - name: blood
+      description: "流れている血液（Thing）"
+      type: string
+      subType: blood
+      required: false
+      default: "血液"
+      example: "血液"
+
+  state:
+    - name: input
+      description: "肝臓から来たもの（imports で 肝臓 の output が入る）"
+      type: object
+      label: current
+      persistent: false
+      importable: true
+      initialValue: null
+    - name: output
+      description: "次へ渡すもの {batch, g, form}"
+      type: object
+      label: current
+      persistent: true
+      exposable: true
+      initialValue: null
+    - name: progress
+      description: "処理の進み具合（0〜100）"
+      type: int
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: phase
+      description: "待っている / 処理中 / 済み"
+      type: string
+      label: current
+      persistent: true
+      initialValue: "待っている"
+    - name: in_g
+      description: "入ってきた量（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: out_g
+      description: "出した量（g）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: readout
+      description: "タイルに出す値"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: summary
+      description: "したことを一行で"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: started_batch
+      description: "処理を始めた一口の印"
+      type: string
+      label: current
+      persistent: true
+      initialValue: ""
+    - name: started_at
+      description: "処理を始めた時刻（UNIX 秒）"
+      type: float64
+      label: current
+      persistent: true
+      initialValue: 0
+    - name: seconds
+      description: "処理にかかる秒数（パラメータから）"
+      type: int
+      label: current
+      persistent: false
+      initialValue: 6
+    - name: blood
+      description: "流れている血液（Thing）"
+      type: string
+      subType: blood
+      label: current
+      persistent: false
+      initialValue: "血液"
+
+  inlineAgents:
+    - name: bio_blood_vessel_work
+      type: monitor
+      runtime: python
+      interval: 5
+      script: |
+        import os, sys
+        sys.path.insert(0, os.path.expanduser("~/.mywant/custom-types/mywant-bio-body-plugin"))
+        import organ
+        organ.run("blood_vessel")
+
+  examples:
+    - name: 血管
+      description: bio-body の血管
+      want:
+        metadata:
+          name: 血管
+          type: bio_blood_vessel

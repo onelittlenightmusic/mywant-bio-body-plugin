@@ -1,0 +1,6 @@
+custom:
+  name: mywant-bio-body-plugin
+  description: 口から細胞まで — ご飯のタンパク質がエネルギーになるまでを、8 つの want でたどる
+  components:
+    - kind: custom-type
+      path: types

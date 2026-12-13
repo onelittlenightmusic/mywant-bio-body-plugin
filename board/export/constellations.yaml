@@ -1,0 +1,62 @@
+- id: bio-body
+  name: bio-body
+  memberKind: mixed
+  color: '#9a3b3b'
+  members:
+    - thg-19a9e23c-8765-4cc7-88df-8842068cbc91
+    - thg-b06e87b1-5527-4b63-9dee-a89ef785a70d
+    - want-1629b626-1d24-47a7-b044-59f5c53c8235
+    - want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a
+    - want-6edb019f-57b8-402e-a44c-313184edd9ac
+    - want-7a232324-0480-460b-94ae-9ce28f3ddde6
+    - want-7fdf78d6-a53f-4848-86e9-d1f4add7b9b7
+    - want-e60c9c35-4122-4f74-91b7-a572e78e976e
+    - want-e8bb1a4a-5c79-4af3-a472-248ead50d757
+  memberKinds:
+    thg-19a9e23c-8765-4cc7-88df-8842068cbc91: thing
+    thg-b06e87b1-5527-4b63-9dee-a89ef785a70d: thing
+    want-6edb019f-57b8-402e-a44c-313184edd9ac: want
+    want-7a232324-0480-460b-94ae-9ce28f3ddde6: want
+    want-7fdf78d6-a53f-4848-86e9-d1f4add7b9b7: want
+    want-1629b626-1d24-47a7-b044-59f5c53c8235: want
+    want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a: want
+    want-e8bb1a4a-5c79-4af3-a472-248ead50d757: want
+    want-e60c9c35-4122-4f74-91b7-a572e78e976e: want
+  labels:
+    bio-body: "true"
+- id: bio-body-大腸
+  name: bio-body-大腸
+  memberKind: want
+  color: '#6f7d47'
+  members:
+    - want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a
+    - want-585113a0-d345-47e8-90da-beeca28aec7d
+  memberKinds:
+    want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a: want
+    want-585113a0-d345-47e8-90da-beeca28aec7d: want
+  labels:
+    bio-body: "true"
+- id: bio-body-胃液
+  name: bio-body-胃液
+  memberKind: mixed
+  color: '#2f8483'
+  members:
+    - thg-25e8b5fb-c525-4c58-b4fb-b679fea05c80
+    - want-7fdf78d6-a53f-4848-86e9-d1f4add7b9b7
+  memberKinds:
+    thg-25e8b5fb-c525-4c58-b4fb-b679fea05c80: thing
+    want-7fdf78d6-a53f-4848-86e9-d1f4add7b9b7: want
+  labels:
+    bio-body: "true"
+- id: bio-body-膵液
+  name: bio-body-膵液
+  memberKind: mixed
+  color: '#3d8f6e'
+  members:
+    - thg-bbfb01a1-5572-4304-9e69-53fbcea4b8ea
+    - want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a
+  memberKinds:
+    thg-bbfb01a1-5572-4304-9e69-53fbcea4b8ea: thing
+    want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a: want
+  labels:
+    bio-body: "true"
