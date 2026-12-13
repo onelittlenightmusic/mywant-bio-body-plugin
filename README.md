@@ -48,7 +48,7 @@ Thing: ご飯（food）、胃液・膵液（digestive_juice）、血液（blood�
    digestive_juice: { key: digestive_juices, icon: FlaskConical, color: "#2f8483", base_type: string }
    blood:           { key: bloods,           icon: Droplet,      color: "#a3202d", base_type: string }
    ```
-2. `mywant custom install ~/work/mywant-bio-body-plugin`
+2. `git clone https://github.com/onelittlenightmusic/mywant-bio-body-plugin && mywant custom install ./mywant-bio-body-plugin`
 3. `./setup.sh` — Thing・want・星座を盤面（x 29〜41, y 0〜10）に置く。
 
    または、いまの盤面を書き出したもの（`board/export/`）から戻す。id も配置も書き出したときのまま:
