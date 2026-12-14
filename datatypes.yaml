@@ -1,0 +1,6 @@
+# The kinds of thing bio-body's wants take: what goes into the mouth, the
+# digestive juices, the blood. Read by mywant from an installed custom's root
+# (it adds them to the data type catalog; ~/.mywant/datatypes.yaml still wins).
+food:            { key: foods,            icon: Soup,         color: "#b8862c", base_type: string }
+digestive_juice: { key: digestive_juices, icon: FlaskConical, color: "#2f8483", base_type: string }
+blood:           { key: bloods,           icon: Droplet,      color: "#a3202d", base_type: string }

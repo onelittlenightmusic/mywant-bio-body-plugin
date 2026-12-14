@@ -42,14 +42,8 @@ Thing: ご飯（food）、胃液・膵液（digestive_juice）、血液（blood�
 
 ## 入れ方
 
-1. `~/.mywant/datatypes.yaml` に Thing の種類を足して、サーバーを再起動する:
-   ```yaml
-   food:            { key: foods,            icon: Soup,         color: "#b8862c", base_type: string }
-   digestive_juice: { key: digestive_juices, icon: FlaskConical, color: "#2f8483", base_type: string }
-   blood:           { key: bloods,           icon: Droplet,      color: "#a3202d", base_type: string }
-   ```
-2. `git clone https://github.com/onelittlenightmusic/mywant-bio-body-plugin && mywant custom install ./mywant-bio-body-plugin`
-3. `./setup.sh` — Thing・want・星座を盤面（x 29〜41, y 0〜10）に置く。
+1. `mywant custom install bio-body-plugin` — want type と、Thing の種類（`datatypes.yaml`：food・digestive_juice・blood）が入る。再起動は要らない（GUI はページを読み込み直すと種類が出る）。mywant v0.17.199 から
+2. `./setup.sh` — Thing・want・星座を盤面（x 29〜41, y 0〜10）に置く。
 
    または、いまの盤面を書き出したもの（`board/export/`）から戻す。id も配置も書き出したときのまま:
    ```sh
