@@ -13,6 +13,11 @@ wantType:
       type-icon: Filter
       type-tone-color: "#8f3333"
       tile-readout: readout
+  # What it says when someone stands on it (see want-type-spec: voice).
+  voice:
+    locale: en
+    lines:
+      - I use most of the amino acids and pass the rest to the blood
 
   finalResultField: summary
 

@@ -13,6 +13,11 @@ wantType:
       type-icon: HeartPulse
       type-tone-color: "#b33030"
       tile-readout: readout
+  # What it says when someone stands on it (see want-type-spec: voice).
+  voice:
+    locale: en
+    lines:
+      - I carry amino acids to every cell
 
   finalResultField: summary
 

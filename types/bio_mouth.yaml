@@ -14,6 +14,11 @@ wantType:
       type-icon: Smile
       type-tone-color: "#c4553f"
       tile-readout: readout
+  # What it says when someone stands on it (see want-type-spec: voice).
+  voice:
+    locale: en
+    lines:
+      - I chew the rice into small pieces
 
   finalResultField: summary
 

@@ -13,6 +13,11 @@ wantType:
       type-icon: CircleDot
       type-tone-color: "#5a48b8"
       tile-readout: readout
+  # What it says when someone stands on it (see want-type-spec: voice).
+  voice:
+    locale: en
+    lines:
+      - I build protein, and burn what's left for energy
 
   finalResultField: summary
 

@@ -13,6 +13,11 @@ wantType:
       type-icon: MoveDown
       type-tone-color: "#b86f35"
       tile-readout: readout
+  # What it says when someone stands on it (see want-type-spec: voice).
+  voice:
+    locale: en
+    lines:
+      - I send the food down to the stomach
 
   finalResultField: summary
 
