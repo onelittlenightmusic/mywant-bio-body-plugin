@@ -36,7 +36,7 @@ Thing: ご飯（food）、胃液・膵液（digestive_juice）、血液（blood�
 
 ## しくみ
 
-- 流れるのは「ひと口」`{batch, g, form}`。各臓器は前の臓器の `output` を `imports`（`want:<名前>/output`）で `input` に受け取り、batch が変わったら `seconds` 秒かけて処理して自分の `output` を出す。処理は `types/organ.py`、各型の inline monitor が 5 秒ごとに呼ぶ。
+- 流れるのは「ひと口」`{batch, g, form}`。各臓器は前の臓器の `output` を `imports`（`want:<名前>/output`）で `input` に受け取り、batch が変わったら、その場で処理して自分の `output` を出す。処理は `types/organ.py`。各型の inline monitor は、前の臓器の `output` が変わると起こされる（周期は持たない）。
 - タイルの数字は `readout`（5 文字まで）、したことは `summary`。
 - 盤面の線は星座 `bio-body`（本流）、`bio-body-胃液`、`bio-body-膵液`、`bio-body-大腸`。線の順は各メンバーのラベル `constellation/<星座>=00010…`。
 

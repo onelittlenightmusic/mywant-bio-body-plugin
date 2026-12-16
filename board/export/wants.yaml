@@ -19,13 +19,9 @@
         form: 食塊
         g: 3.8
     phase: 済み
-    progress: 100
     protein_g: 3.8
     readout: 3.8g
     say: ""
-    seconds: 8
-    started_at: 1.7971586906871045e+09
-    started_batch: "104450"
     summary: ご飯を噛み砕いて食塊に（タンパク質 3.8g、口ではまだ分解されない）
   state_timestamps:
     achieved: 2026-12-13T19:57:08.541202+09:00
@@ -45,13 +41,9 @@
     out_g: 2026-12-13T19:57:08.541204+09:00
     output: 2026-12-13T19:57:08.541202+09:00
     phase: 2026-12-13T19:57:08.541198+09:00
-    progress: 2026-12-13T19:57:08.541197+09:00
     protein_g: 2026-12-13T19:57:08.541198+09:00
     readout: 2026-12-13T19:57:08.5412+09:00
     say: 2026-12-13T19:57:08.541202+09:00
-    seconds: 2026-12-13T19:57:08.541203+09:00
-    started_at: 2026-12-13T19:57:08.541201+09:00
-    started_batch: 2026-12-13T19:57:08.541198+09:00
     summary: 2026-12-13T19:57:08.541203+09:00
   metadata:
     id: want-e8bb1a4a-5c79-4af3-a472-248ead50d757
@@ -59,6 +51,7 @@
     type: bio_mouth
     labels:
         bio-body: "true"
+        mywant.io/wait: 1s
         constellation-color/bio-body: '#9a3b3b'
         constellation-labels/bio-body: '{"bio-body":"true"}'
         constellation/bio-body: "00020"
@@ -81,7 +74,6 @@
         amount_g: 150
         food: ご飯
         protein_g: 3.8
-        seconds: 8
     exposes:
         - currentState: output
           as: want:口/output
@@ -107,12 +99,8 @@
         form: 食塊
         g: 3.8
     phase: 済み
-    progress: 100
     readout: 3.8g
     say: ""
-    seconds: 6
-    started_at: 1.797158705669717e+09
-    started_batch: "104450"
     summary: 食塊を胃へ送った（タンパク質 3.8g）
   state_timestamps:
     achieved: 2026-12-13T19:57:08.542727+09:00
@@ -130,12 +118,8 @@
     out_g: 2026-12-13T19:57:08.542725+09:00
     output: 2026-12-13T19:57:08.542722+09:00
     phase: 2026-12-13T19:57:08.542728+09:00
-    progress: 2026-12-13T19:57:08.542727+09:00
     readout: 2026-12-13T19:57:08.542729+09:00
     say: 2026-12-13T19:57:08.542725+09:00
-    seconds: 2026-12-13T19:57:08.542729+09:00
-    started_at: 2026-12-13T19:57:08.542729+09:00
-    started_batch: 2026-12-13T19:57:08.542724+09:00
     summary: 2026-12-13T19:57:08.542725+09:00
   metadata:
     id: want-e60c9c35-4122-4f74-91b7-a572e78e976e
@@ -143,6 +127,7 @@
     type: bio_esophagus
     labels:
         bio-body: "true"
+        mywant.io/wait: 1s
         constellation-color/bio-body: '#9a3b3b'
         constellation-labels/bio-body: '{"bio-body":"true"}'
         constellation/bio-body: "00030"
@@ -166,7 +151,6 @@
     version: 1
   spec:
     params:
-        seconds: 6
     exposes:
         - currentState: output
           as: want:食道/output
@@ -196,12 +180,8 @@
         g: 3.8
     ph: 2
     phase: 済み
-    progress: 100
     readout: 3.8g
     say: ""
-    seconds: 12
-    started_at: 1.7971587206711776e+09
-    started_batch: "104450"
     summary: 胃液のペプシンでタンパク質 3.8g を切り始めた（結合の約10%、まだ大きなポリペプチド）
   state_timestamps:
     achieved: 2026-12-13T19:57:08.551078+09:00
@@ -221,12 +201,8 @@
     output: 2026-12-13T19:57:08.551076+09:00
     ph: 2026-12-13T19:57:08.551076+09:00
     phase: 2026-12-13T19:57:08.551078+09:00
-    progress: 2026-12-13T19:57:08.551077+09:00
     readout: 2026-12-13T19:57:08.551075+09:00
     say: 2026-12-13T19:57:08.551076+09:00
-    seconds: 2026-12-13T19:57:08.55108+09:00
-    started_at: 2026-12-13T19:57:08.551079+09:00
-    started_batch: 2026-12-13T19:57:08.551076+09:00
     summary: 2026-12-13T19:57:08.551078+09:00
   metadata:
     id: want-7fdf78d6-a53f-4848-86e9-d1f4add7b9b7
@@ -234,6 +210,7 @@
     type: bio_stomach
     labels:
         bio-body: "true"
+        mywant.io/wait: 1s
         constellation-color/bio-body: '#9a3b3b'
         constellation-color/bio-body-胃液: '#2f8483'
         constellation-labels/bio-body: '{"bio-body":"true"}'
@@ -262,7 +239,6 @@
     params:
         juice: 胃液
         ph: 2
-        seconds: 12
     exposes:
         - currentState: output
           as: want:胃/output
@@ -293,16 +269,12 @@
         form: アミノ酸
         g: 2.14
     phase: 済み
-    progress: 100
     readout: 2.14g
     residue:
         batch: "104450"
         form: 残り
         g: 0.23
     say: ""
-    seconds: 12
-    started_at: 1.7971587406681876e+09
-    started_batch: "104450"
     summary: 膵液と小腸の酵素でアミノ酸にし 3.57g を吸収。小腸が 1.43g を使い、門脈で肝臓へ 2.14g
   state_timestamps:
     absorbed_g: 2026-12-13T19:57:08.541412+09:00
@@ -323,13 +295,9 @@
     out_g: 2026-12-13T19:57:08.541413+09:00
     output: 2026-12-13T19:57:08.541408+09:00
     phase: 2026-12-13T19:57:08.541407+09:00
-    progress: 2026-12-13T19:57:08.541411+09:00
     readout: 2026-12-13T19:57:08.54141+09:00
     residue: 2026-12-13T19:57:08.541414+09:00
     say: 2026-12-13T19:57:08.541412+09:00
-    seconds: 2026-12-13T19:57:08.541408+09:00
-    started_at: 2026-12-13T19:57:08.54141+09:00
-    started_batch: 2026-12-13T19:57:08.541411+09:00
     summary: 2026-12-13T19:57:08.541414+09:00
   metadata:
     id: want-397790b5-e0d4-4c8a-86f7-ae5ef16a510a
@@ -337,6 +305,7 @@
     type: bio_small_intestine
     labels:
         bio-body: "true"
+        mywant.io/wait: 1s
         constellation-color/bio-body: '#9a3b3b'
         constellation-color/bio-body-大腸: '#6f7d47'
         constellation-color/bio-body-膵液: '#3d8f6e'
@@ -371,7 +340,6 @@
   spec:
     params:
         juice: 膵液
-        seconds: 12
     exposes:
         - currentState: residue
           as: want:小腸/residue
@@ -401,12 +369,8 @@
         form: 便
         g: 0.23
     phase: 済み
-    progress: 100
     readout: 0.23g
     say: ""
-    seconds: 10
-    started_at: 1.7971587606594906e+09
-    started_batch: "104450"
     summary: 残り 0.23g を腸内細菌が発酵。水分を回収した
   state_timestamps:
     achieved: 2026-12-13T19:57:08.546018+09:00
@@ -424,12 +388,8 @@
     out_g: 2026-12-13T19:57:08.546015+09:00
     output: 2026-12-13T19:57:08.546021+09:00
     phase: 2026-12-13T19:57:08.546019+09:00
-    progress: 2026-12-13T19:57:08.546018+09:00
     readout: 2026-12-13T19:57:08.546022+09:00
     say: 2026-12-13T19:57:08.546016+09:00
-    seconds: 2026-12-13T19:57:08.54602+09:00
-    started_at: 2026-12-13T19:57:08.546014+09:00
-    started_batch: 2026-12-13T19:57:08.54602+09:00
     summary: 2026-12-13T19:57:08.546019+09:00
   metadata:
     id: want-585113a0-d345-47e8-90da-beeca28aec7d
@@ -437,6 +397,7 @@
     type: bio_large_intestine
     labels:
         bio-body: "true"
+        mywant.io/wait: 1s
         constellation-color/bio-body-大腸: '#6f7d47'
         constellation-labels/bio-body-大腸: '{"bio-body":"true"}'
         constellation/bio-body-大腸: "00020"
@@ -456,7 +417,6 @@
     version: 1
   spec:
     params:
-        seconds: 10
     imports:
         want:小腸/residue: input
     requires:
@@ -484,12 +444,8 @@
         form: アミノ酸
         g: 0.75
     phase: 済み
-    progress: 100
     readout: 0.75g
     say: ""
-    seconds: 8
-    started_at: 1.797158760668553e+09
-    started_batch: "104450"
     summary: アミノ酸 2.14g のうち 1.39g を肝臓で使い（タンパク質・ブドウ糖づくり）、0.75g を血液へ
   state_timestamps:
     achieved: 2026-12-13T19:57:08.53561+09:00
@@ -509,12 +465,8 @@
     out_g: 2026-12-13T19:57:08.535607+09:00
     output: 2026-12-13T19:57:08.535612+09:00
     phase: 2026-12-13T19:57:08.535613+09:00
-    progress: 2026-12-13T19:57:08.535608+09:00
     readout: 2026-12-13T19:57:08.535611+09:00
     say: 2026-12-13T19:57:08.535612+09:00
-    seconds: 2026-12-13T19:57:08.535609+09:00
-    started_at: 2026-12-13T19:57:08.53561+09:00
-    started_batch: 2026-12-13T19:57:08.535606+09:00
     summary: 2026-12-13T19:57:08.535608+09:00
   metadata:
     id: want-1629b626-1d24-47a7-b044-59f5c53c8235
@@ -522,6 +474,7 @@
     type: bio_liver
     labels:
         bio-body: "true"
+        mywant.io/wait: 1s
         constellation-color/bio-body: '#9a3b3b'
         constellation-labels/bio-body: '{"bio-body":"true"}'
         constellation/bio-body: "00060"
@@ -546,7 +499,6 @@
   spec:
     params:
         blood: 血液
-        seconds: 8
     exposes:
         - currentState: output
           as: want:肝臓/output
@@ -576,12 +528,8 @@
         form: アミノ酸
         g: 0.75
     phase: 済み
-    progress: 100
     readout: 0.75g
     say: ""
-    seconds: 6
-    started_at: 1.7971587756505892e+09
-    started_batch: "104450"
     summary: 血液がアミノ酸 0.75g を全身の細胞へ運んだ
   state_timestamps:
     achieved: 2026-12-13T19:57:08.541903+09:00
@@ -600,12 +548,8 @@
     out_g: 2026-12-13T19:57:08.541899+09:00
     output: 2026-12-13T19:57:08.541901+09:00
     phase: 2026-12-13T19:57:08.541904+09:00
-    progress: 2026-12-13T19:57:08.541901+09:00
     readout: 2026-12-13T19:57:08.541899+09:00
     say: 2026-12-13T19:57:08.541906+09:00
-    seconds: 2026-12-13T19:57:08.541898+09:00
-    started_at: 2026-12-13T19:57:08.541903+09:00
-    started_batch: 2026-12-13T19:57:08.541903+09:00
     summary: 2026-12-13T19:57:08.541902+09:00
   metadata:
     id: want-6edb019f-57b8-402e-a44c-313184edd9ac
@@ -613,6 +557,7 @@
     type: bio_blood_vessel
     labels:
         bio-body: "true"
+        mywant.io/wait: 1s
         constellation-color/bio-body: '#9a3b3b'
         constellation-labels/bio-body: '{"bio-body":"true"}'
         constellation/bio-body: "00080"
@@ -637,7 +582,6 @@
   spec:
     params:
         blood: 血液
-        seconds: 6
     exposes:
         - currentState: output
           as: want:血管/output
@@ -667,13 +611,9 @@
         g: 0.6
         kcal: 0.6
     phase: 済み
-    progress: 100
     protein_built_g: 0.6
     readout: 0.6g
     say: ""
-    seconds: 10
-    started_at: 1.797158790664156e+09
-    started_batch: "104450"
     summary: アミノ酸 0.75g のうち 0.6g でタンパク質を作り、余った 0.15g を燃やした（0.6 kcal）
   state_timestamps:
     achieved: 2026-12-13T19:57:08.537944+09:00
@@ -692,13 +632,9 @@
     out_g: 2026-12-13T19:57:08.537947+09:00
     output: 2026-12-13T19:57:08.537941+09:00
     phase: 2026-12-13T19:57:08.537942+09:00
-    progress: 2026-12-13T19:57:08.537944+09:00
     protein_built_g: 2026-12-13T19:57:08.537941+09:00
     readout: 2026-12-13T19:57:08.537948+09:00
     say: 2026-12-13T19:57:08.537945+09:00
-    seconds: 2026-12-13T19:57:08.537941+09:00
-    started_at: 2026-12-13T19:57:08.537945+09:00
-    started_batch: 2026-12-13T19:57:08.537945+09:00
     summary: 2026-12-13T19:57:08.537943+09:00
   metadata:
     id: want-7a232324-0480-460b-94ae-9ce28f3ddde6
@@ -706,6 +642,7 @@
     type: bio_cell
     labels:
         bio-body: "true"
+        mywant.io/wait: 1s
         constellation-color/bio-body: '#9a3b3b'
         constellation-labels/bio-body: '{"bio-body":"true"}'
         constellation/bio-body: "00090"
@@ -725,7 +662,6 @@
     version: 1
   spec:
     params:
-        seconds: 10
     imports:
         want:血管/output: input
     requires:

@@ -29,11 +29,6 @@ wantType:
       notify: false
 
   parameters:
-    - name: seconds
-      description: "処理にかかる秒数"
-      type: int
-      required: false
-      default: 8
     - name: blood
       description: "アミノ酸を渡す血液（Thing）"
       type: string
@@ -57,14 +52,8 @@ wantType:
       persistent: true
       exposable: true
       initialValue: null
-    - name: progress
-      description: "処理の進み具合（0〜100）"
-      type: int
-      label: current
-      persistent: true
-      initialValue: 0
     - name: phase
-      description: "待っている / 処理中 / 済み"
+      description: "待っている / 済み"
       type: string
       label: current
       persistent: true
@@ -93,24 +82,6 @@ wantType:
       label: current
       persistent: true
       initialValue: ""
-    - name: started_batch
-      description: "処理を始めた一口の印"
-      type: string
-      label: current
-      persistent: true
-      initialValue: ""
-    - name: started_at
-      description: "処理を始めた時刻（UNIX 秒）"
-      type: float64
-      label: current
-      persistent: true
-      initialValue: 0
-    - name: seconds
-      description: "処理にかかる秒数（パラメータから）"
-      type: int
-      label: current
-      persistent: false
-      initialValue: 8
     - name: blood
       description: "アミノ酸を渡す血液（Thing）"
       type: string
@@ -129,7 +100,6 @@ wantType:
     - name: bio_liver_work
       type: monitor
       runtime: python
-      interval: 5
       script: |
         import os, sys
         sys.path.insert(0, os.path.expanduser("~/.mywant/custom-types/mywant-bio-body-plugin"))

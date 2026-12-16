@@ -1,7 +1,7 @@
 """bio-body の臓器ひとつぶんの処理。
 
-各 want type（bio_mouth, bio_stomach, …）の inline monitor が数秒ごとに
-`organ.run("<臓器>")` を呼ぶ。monitor は want の current 状態を
+各 want type（bio_mouth, bio_stomach, …）の inline monitor が
+`organ.run("<臓器>")` を呼ぶ。前の臓器の output が変わると、その場で起こされる。monitor は want の current 状態を
 MYWANT_CURRENT_FILE で受け取り、変えたい値を current_updates で返す。
 
 流れるものは「ひと口ぶん」の dict:
@@ -9,8 +9,7 @@ MYWANT_CURRENT_FILE で受け取り、変えたい値を current_updates で返�
 batch は口で食べ始めたときに決まり、下流はそれが変わったときだけ処理し直す。
 上流の output は imports（"want:<名前>/output"）で、この want の input に入る。
 
-処理には seconds 秒かかり、そのあいだ progress が 0 → 100 に進む。
-100 になったところで output を出す。
+新しい一口が来たら、その場で処理して output を出す。
 """
 import json
 import os
@@ -105,30 +104,19 @@ def _outputs(kind, cur, inp):
 
 
 def step(kind, cur, now):
-    """current 状態から、書き換える値を返す（テストしやすいように純粋に）。"""
+    """current 状態から、書き換える値を返す（テストしやすいように純粋に）。
+    前から新しい一口が来たら、その場で処理して output を出す。"""
     updates = {}
     inp = _input(kind, cur, updates)
     if inp is None:
         if cur.get("phase") != "待っている" and not cur.get("output"):
             updates["phase"] = "待っている"
         return updates
-
-    seconds = max(1.0, _num(cur.get("seconds"), 10))
-    if inp["batch"] != cur.get("started_batch"):
-        started = now
-        updates.update(started_batch=inp["batch"], started_at=started,
-                       in_g=round(_num(inp.get("g")), 2), progress=0, phase="処理中")
-    else:
-        started = _num(cur.get("started_at"), now)
-
-    progress = min(100, int((now - started) / seconds * 100))
-    if progress != cur.get("progress"):
-        updates["progress"] = progress
-    if progress >= 100:
-        if (cur.get("output") or {}).get("batch") != inp["batch"]:
-            updates.update(_outputs(kind, cur, inp))
-        if cur.get("phase") != "済み":
-            updates["phase"] = "済み"
+    if (cur.get("output") or {}).get("batch") != inp["batch"]:
+        updates["in_g"] = round(_num(inp.get("g")), 2)
+        updates.update(_outputs(kind, cur, inp))
+    if cur.get("phase") != "済み":
+        updates["phase"] = "済み"
     return updates
 
 

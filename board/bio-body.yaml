@@ -6,6 +6,7 @@ wants:
       type: bio_mouth
       labels:
         bio-body: "true"
+        mywant.io/wait: 1s
       annotations:
         mywant.io/canvas-x: "33"
         mywant.io/canvas-y: "0"
@@ -16,6 +17,7 @@ wants:
       type: bio_esophagus
       labels:
         bio-body: "true"
+        mywant.io/wait: 1s
       annotations:
         mywant.io/canvas-x: "33"
         mywant.io/canvas-y: "2"
@@ -28,6 +30,7 @@ wants:
       type: bio_stomach
       labels:
         bio-body: "true"
+        mywant.io/wait: 1s
       annotations:
         mywant.io/canvas-x: "31"
         mywant.io/canvas-y: "4"
@@ -40,6 +43,7 @@ wants:
       type: bio_small_intestine
       labels:
         bio-body: "true"
+        mywant.io/wait: 1s
       annotations:
         mywant.io/canvas-x: "33"
         mywant.io/canvas-y: "7"
@@ -52,6 +56,7 @@ wants:
       type: bio_large_intestine
       labels:
         bio-body: "true"
+        mywant.io/wait: 1s
       annotations:
         mywant.io/canvas-x: "33"
         mywant.io/canvas-y: "10"
@@ -64,6 +69,7 @@ wants:
       type: bio_liver
       labels:
         bio-body: "true"
+        mywant.io/wait: 1s
       annotations:
         mywant.io/canvas-x: "36"
         mywant.io/canvas-y: "5"
@@ -76,6 +82,7 @@ wants:
       type: bio_blood_vessel
       labels:
         bio-body: "true"
+        mywant.io/wait: 1s
       annotations:
         mywant.io/canvas-x: "39"
         mywant.io/canvas-y: "5"
@@ -88,6 +95,7 @@ wants:
       type: bio_cell
       labels:
         bio-body: "true"
+        mywant.io/wait: 1s
       annotations:
         mywant.io/canvas-x: "41"
         mywant.io/canvas-y: "8"
