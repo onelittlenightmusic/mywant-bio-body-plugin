@@ -4,3 +4,15 @@
 food:            { key: foods,            icon: Soup,         color: "#b8862c", base_type: string }
 digestive_juice: { key: digestive_juices, icon: FlaskConical, color: "#2f8483", base_type: string }
 blood:           { key: bloods,           icon: Droplet,      color: "#a3202d", base_type: string }
+
+# What flows from organ to organ: one mouthful as it changes, an object
+# {batch, g, form, type} whose own `type` names its kind (the self-descriptive
+# object subtype, see mywant's datatypes.yaml). The board's road between two
+# organs takes the colour of what it carries, and the cards draw each kind's
+# sphere and line in the same colour.
+bolus:      { key: boluses,      icon: Circle,       color: "#f2994a", base_type: object }  # 食塊
+peptide:    { key: peptides,     icon: Link,         color: "#eb6fa0", base_type: object }  # ポリペプチド
+amino_acid: { key: amino_acids,  icon: Puzzle,       color: "#3ddc97", base_type: object }  # アミノ酸
+residue:    { key: residues,     icon: CircleDashed, color: "#b08968", base_type: object }  # 残り（大腸へ）
+stool:      { key: stools,       icon: Trash2,       color: "#8b5e3c", base_type: object }  # 便
+body_protein: { key: body_proteins, icon: Dna,       color: "#d68cff", base_type: object }  # 細胞で作ったタンパク質

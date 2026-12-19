@@ -40,6 +40,11 @@ def _fit(value, unit=""):
     return f"{round(value):d}"
 
 
+# The kind of what flows, as its own `type` (datatypes.yaml): the board colours
+# a road by the kind it carries, and the cards draw each kind in that colour.
+FORM_TYPE = {"食塊": "bolus", "ポリペプチド": "peptide", "アミノ酸": "amino_acid", "残り": "residue", "便": "stool"}
+
+
 def _input(kind, cur, updates):
     """この臓器に入ってきたもの。口は自分で食べ始める。"""
     if kind == "mouth":
@@ -74,7 +79,7 @@ def _outputs(kind, cur, inp):
         out_g = r(absorbed - gut_used)
         form = "アミノ酸"
         extra = {"absorbed_g": absorbed, "gut_used_g": gut_used,
-                 "residue": {"batch": batch, "g": r(g - absorbed), "form": "残り"}}
+                 "residue": {"batch": batch, "g": r(g - absorbed), "form": "残り", "type": "residue"}}
         summary = (f"{cur.get('juice') or '膵液'}と小腸の酵素でアミノ酸にし {absorbed:g}g を吸収。"
                    f"小腸が {gut_used:g}g を使い、門脈で肝臓へ {out_g:g}g")
     elif kind == "large_intestine":
@@ -96,6 +101,9 @@ def _outputs(kind, cur, inp):
         summary = f"アミノ酸 {g:g}g のうち {built:g}g でタンパク質を作り、余った {r(g - built):g}g を燃やした（{kcal:g} kcal）"
 
     out = {"batch": batch, "g": out_g, "form": form}
+    t = "body_protein" if kind == "cell" else FORM_TYPE.get(form)
+    if t:
+        out["type"] = t
     if kind in ("liver", "blood_vessel"):
         out["carrier"] = cur.get("blood") or "血液"
     if kind == "cell":
