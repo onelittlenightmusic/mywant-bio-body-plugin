@@ -50,7 +50,7 @@ wantType:
       type: object
       label: current
       persistent: true
-      exposable: true
+      result: true  # what it hands on: exposed by default, a box on its road
       initialValue: null
     - name: phase
       description: "待っている / 済み"
